@@ -1,0 +1,135 @@
+/**
+ * Source Code Panel Styles
+ * Java source code display with syntax highlighting
+ */
+
+.source-code-panel {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-primary);
+  border-right: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+/* Panel Header */
+.source-code-panel .panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md);
+  background-color: var(--bg-secondary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.source-code-panel .panel-header h3 {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.source-code-panel .file-name {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  font-family: monospace;
+}
+
+/* Code Container */
+.code-container {
+  flex: 1;
+  overflow: auto;
+  background-color: var(--bg-code);
+}
+
+/* Code Wrapper */
+.code-wrapper {
+  display: flex;
+  min-height: 100%;
+}
+
+/* Line Numbers */
+.source-code-panel .line-numbers {
+  padding: var(--spacing-md) 0;
+  background-color: #1a2234;
+  text-align: right;
+  user-select: none;
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.source-code-panel .line-number {
+  padding: 0 var(--spacing-sm);
+  font-family: monospace;
+  font-size: var(--font-sm);
+  line-height: 1.5;
+  color: #4a5568;
+  min-width: 48px;
+}
+
+/* Code Content */
+.code-content {
+  flex: 1;
+  padding: var(--spacing-md);
+  margin: 0;
+  background: transparent;
+  color: #e2e8f0;
+  overflow: visible;
+}
+
+.code-line {
+  font-family: 'SF Mono', Monaco, monospace;
+  font-size: var(--font-sm);
+  line-height: 1.5;
+  white-space: pre;
+}
+
+/* Syntax Highlighting */
+.code-line .keyword {
+  color: #c792ea;
+  font-weight: 500;
+}
+
+.code-line .string {
+  color: #c3e88d;
+}
+
+.code-line .comment {
+  color: #546e7a;
+  font-style: italic;
+}
+
+.code-line .annotation {
+  color: #ffcb6b;
+}
+
+.code-line .number {
+  color: #f78c6c;
+}
+
+.code-line .teststep {
+  color: #89ddff;
+  background-color: rgba(137, 221, 255, 0.1);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* Panel Footer */
+.source-code-panel .panel-footer {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  background-color: var(--bg-tertiary);
+  border-top: 1px solid var(--border-color);
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+}
+
+/* Empty State */
+.source-code-panel .empty-state {
+  background-color: var(--bg-secondary);
+}
+
+/* Loading */
+.source-code-panel .loading-overlay {
+  background-color: var(--bg-secondary);
+}
