@@ -1,0 +1,131 @@
+/**
+ * Main Application Layout Styles
+ *
+ * Layout Structure:
+ * +------------------+------------------------+------------------------+------------------+
+ * |   Left Panel     |    Java Source Code    |    BDD Feature File    |  Analysis Panel  |
+ * |   (250px)        |    (flexible)          |    (flexible)          |  (300px)         |
+ * +------------------+------------------------+------------------------+------------------+
+ */
+
+/* Application Container */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.app-header h1 {
+  font-size: var(--font-xl);
+  color: var(--primary-color);
+}
+
+.header-subtitle {
+  font-size: var(--font-sm);
+  color: var(--text-secondary);
+}
+
+/* Main Content Area */
+.main-content {
+  display: grid;
+  grid-template-columns: 250px 1fr 1fr 400px;
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Resize Handle */
+.resize-handle {
+  position: absolute;
+  right: 400px;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+  background: transparent;
+  z-index: 100;
+  transition: background-color 0.2s;
+}
+
+.resize-handle:hover,
+.resize-handle.resizing {
+  background-color: var(--primary-color);
+}
+
+.resize-handle::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2px;
+  height: 40px;
+  background-color: var(--border-color);
+  border-radius: 1px;
+  transition: background-color 0.2s;
+}
+
+.resize-handle:hover::before,
+.resize-handle.resizing::before {
+  background-color: white;
+}
+
+/* Footer */
+.app-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background-color: var(--bg-tertiary);
+  border-top: 1px solid var(--border-color);
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+}
+
+/* Responsive Layout */
+@media (max-width: 1400px) {
+  .main-content {
+    grid-template-columns: 220px 1fr 1fr 280px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .main-content {
+    grid-template-columns: 200px 1fr 1fr 250px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .main-content {
+    grid-template-columns: 180px 1fr 1fr;
+  }
+
+  /* Hide analysis panel on smaller screens */
+  .analysis-panel {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr 1fr;
+  }
+
+  .app-header {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+}
